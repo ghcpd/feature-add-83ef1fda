@@ -1,0 +1,69 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+
+## Repository
+- Repo: pallets/flask
+- Local repo: /tmp/bugbash_feature-add-83ef1fda_goldeneye_1gnrewj4/repo  (read & edit files here)
+- Docker container: bugbash-d62dda5e  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Class-based views ignore `view_class` replacement after upgrade
+
+After upgrading Flask to the latest development version, I noticed that a pattern I rely on for testing no longer works.
+
+I use class-based views (`MethodView`) and have a testing setup where I create a view with `as_view()`, then replace the `view_class` attribute on the resulting view function with a mock or stub class. This is documented and has worked for years — it lets me swap in a different implementation for testing without changing route registration.
+
+After the upgrade, the replacement class is completely ignored. The original class is always used, no matter what I set `view_class` to. My test suite started throwing errors because the original class raises exceptions (intentionally — it should never actually run in tests).
+
+For example, I have something like:
+
+```python
+view_func = MyView.as_view('my_endpoint')
+view_func.view_class = MockView  # This used to work!
+app.add_url_rule('/endpoint', view_func=view_func)
+```
+
+But now when I hit `/endpoint`, it still uses `MyView` instead of `MockView`.
+
+I'm not sure what changed. I wonder if maybe there's a caching issue or some optimization that's keeping a reference to the old class? Or perhaps something changed in how werkzeug dispatches views?
+
+This is a pretty critical pattern for my test infrastructure. I have dozens of tests that rely on being able to swap the view class after `as_view()` is called.
+
+Environment:
+- Python 3.10
+- Flask development version (installed from git)
+- Ubuntu 22.04
+- Using pytest for testing
+
+## Setup (if needed)
+```bash
+docker exec bugbash-d62dda5e bash -c "cd /repo && pip install -e '.[dev]'"
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-add-83ef1fda_goldeneye_1gnrewj4/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-d62dda5e bash -c "cd /repo && python3 -m pytest tests/test_views.py::test_view_patching -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-83ef1fda_goldeneye_1gnrewj4/repo.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+   - The test should FAIL on the current code and PASS after your fix.
+   - Run the test to confirm it fails.
+4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-83ef1fda_goldeneye_1gnrewj4/repo.
+5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-d62dda5e bash -c "cd /repo && python3 -m pytest tests/test_views.py::test_view_patching -xvs"
+6. **Iterate** until all tests pass.
+7. **Remove Your Verification Test**: Revert ALL test changes.
+   Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-83ef1fda_goldeneye_1gnrewj4/repo to revert each test file.
+8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-83ef1fda_goldeneye_1gnrewj4/repo && git diff` to output the final patch
+   (bug fix only, no test additions).
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- The verification test is for development only — remove it before the final patch.
+- Ensure ALL existing tests still pass.
