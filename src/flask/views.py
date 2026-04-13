@@ -136,23 +136,21 @@ class View:
         .. versionchanged:: 2.2
             Added the ``init_every_request`` class attribute.
         """
-        if cls.init_every_request:
+        def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
+            view_class = view.view_class
 
-            def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
-                self = cls(  # type: ignore[attr-defined]
-                    *class_args, **class_kwargs
-                )
-                self.before_request_dispatch(**kwargs)
-                rv = current_app.ensure_sync(self.dispatch_request)(**kwargs)
-                return self.after_request_dispatch(rv)  # type: ignore[no-any-return]
+            if view_class.init_every_request:
+                self = view_class(*class_args, **class_kwargs)
+            else:
+                self = getattr(view, "_instance", None)
 
-        else:
-            self = cls(*class_args, **class_kwargs)  # pyright: ignore
+                if self is None or self.__class__ is not view_class:
+                    self = view_class(*class_args, **class_kwargs)
+                    view._instance = self  # type: ignore[attr-defined]
 
-            def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
-                self.before_request_dispatch(**kwargs)
-                rv = current_app.ensure_sync(self.dispatch_request)(**kwargs)
-                return self.after_request_dispatch(rv)  # type: ignore[no-any-return]
+            self.before_request_dispatch(**kwargs)
+            rv = current_app.ensure_sync(self.dispatch_request)(**kwargs)
+            return self.after_request_dispatch(rv)  # type: ignore[no-any-return]
 
         if cls.decorators:
             view.__name__ = name
