@@ -1,0 +1,693 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `4af8058c-6abf-4459-b6cd-d8ff96508a62`  
+> - **Started:** 4/13/2026, 5:42:19 AM  
+> - **Duration:** 1m 3s  
+> - **Exported:** 4/13/2026, 5:43:22 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_ce9d251a.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 5s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_ce9d251a.txt.**
+
+/tmp/prompt_ce9d251a.txt
+
+<details>
+<summary>70 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/flask
+7. - Local repo: /tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo  (read & edit files here)
+8. - Docker container: bugbash-ac78e16d  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Class-based views ignore `view_class` replacement after upgrade
+12. 
+13. After upgrading Flask to the latest development version, I noticed that a pattern I rely on for testing no longer works.
+14. 
+15. I use class-based views (`MethodView`) and have a testing setup where I create a view with `as_view()`, then replace the `view_class` attribute on the resulting view function with a mock or stub class. This is documented and has worked for years — it lets me swap in a different implementation for testing without changing route registration.
+16. 
+17. After the upgrade, the replacement class is completely ignored. The original class is always used, no matter what I set `view_class` to. My test suite started throwing errors because the original class raises exceptions (intentionally — it should never actually run in tests).
+18. 
+19. For example, I have something like:
+20. 
+21. ```python
+22. view_func = MyView.as_view('my_endpoint')
+23. view_func.view_class = MockView  # This used to work!
+24. app.add_url_rule('/endpoint', view_func=view_func)
+25. ```
+26. 
+27. But now when I hit `/endpoint`, it still uses `MyView` instead of `MockView`.
+28. 
+29. I'm not sure what changed. I wonder if maybe there's a caching issue or some optimization that's keeping a reference to the old class? Or perhaps something changed in how werkzeug dispatches views?
+30. 
+31. This is a pretty critical pattern for my test infrastructure. I have dozens of tests that rely on being able to swap the view class after `as_view()` is called.
+32. 
+33. Environment:
+34. - Python 3.10
+35. - Flask development version (installed from git)
+36. - Ubuntu 22.04
+37. - Using pytest for testing
+38. 
+39. ## Setup (if needed)
+40. ```bash
+41. docker exec bugbash-ac78e16d bash -c "cd /repo && pip install -e '.[dev]'"
+42. ```
+43. 
+44. ## Testing
+45. Files are bind-mounted — edits in /tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo are immediately visible
+46. in the container. No sync step is needed.
+47. ```bash
+48. docker exec bugbash-ac78e16d bash -c "cd /repo && python3 -m pytest tests/test_views.py::test_view_patching -xvs"
+49. ```
+50. 
+51. ## Workflow
+52. 1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo.
+53. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+54. 3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+55.    - The test should FAIL on the current code and PASS after your fix.
+56.    - Run the test to confirm it fails.
+57. 4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo.
+58. 5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+59.    docker exec bugbash-ac78e16d bash -c "cd /repo && python3 -m pytest tests/test_views.py::test_view_patching -xvs"
+60. 6. **Iterate** until all tests pass.
+61. 7. **Remove Your Verification Test**: Revert ALL test changes.
+62.    Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo to revert each test file.
+63. 8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo && git diff` to output the final patch
+64.    (bug fix only, no test additions).
+65. 
+66. IMPORTANT:
+67. - Only modify files necessary to fix the bug.
+68. - The verification test is for development only — remove it before the final patch.
+69. - Ensure ALL existing tests still pass.
+70.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo**
+
+"src/**/*.py" in /tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo
+
+<details>
+<summary>24 matches</summary>
+
+```
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/__main__.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/cli.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/wrappers.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/app.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/signals.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/typing.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/logging.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/json/__init__.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/config.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/json/provider.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/testing.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/json/tag.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/ctx.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/__init__.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/views.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/blueprints.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/debughelpers.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/helpers.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/templating.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/sessions.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/globals.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/sansio/scaffold.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/sansio/blueprints.py
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/sansio/app.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/views.py.**
+
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/views.py
+
+<details>
+<summary>231 lines</summary>
+
+```
+1. from __future__ import annotations
+2. 
+3. import typing as t
+4. 
+5. from . import typing as ft
+6. from .globals import current_app
+7. from .globals import request
+8. 
+9. F = t.TypeVar("F", bound=t.Callable[..., t.Any])
+10. 
+11. http_method_funcs = frozenset(
+12.     ["get", "post", "head", "options", "delete", "put", "trace", "patch"]
+13. )
+14. 
+15. 
+16. class View:
+17.     """Subclass this class and override :meth:`dispatch_request` to
+18.     create a generic class-based view. Call :meth:`as_view` to create a
+19.     view function that creates an instance of the class with the given
+20.     arguments and calls its ``dispatch_request`` method with any URL
+21.     variables.
+22. 
+23.     See :doc:`views` for a detailed guide.
+24. 
+25.     .. code-block:: python
+26. 
+27.         class Hello(View):
+28.             init_every_request = False
+29. 
+30.             def dispatch_request(self, name):
+31.                 return f"Hello, {name}!"
+32. 
+33.         app.add_url_rule(
+34.             "/hello/<name>", view_func=Hello.as_view("hello")
+35.         )
+36. 
+37.     Set :attr:`methods` on the class to change what methods the view
+38.     accepts.
+39. 
+40.     Set :attr:`decorators` on the class to apply a list of decorators to
+41.     the generated view function. Decorators applied to the class itself
+42.     will not be applied to the generated view function!
+43. 
+44.     Set :attr:`init_every_request` to ``False`` for efficiency, unless
+45.     you need to store request-global data on ``self``.
+46. 
+47.     Override :meth:`before_request_dispatch` to execute logic before
+48.     dispatch, such as request validation. Override
+49.     :meth:`after_request_dispatch` to post-process the response value
+50.     returned by :meth:`dispatch_request`.
+51. 
+52.     .. versionchanged:: 3.1
+53.         Added :meth:`before_request_dispatch` and
+54.         :meth:`after_request_dispatch` lifecycle hooks.
+55.     """
+56. 
+57.     #: The methods this view is registered for. Uses the same default
+58.     #: (``["GET", "HEAD", "OPTIONS"]``) as ``route`` and
+59.     #: ``add_url_rule`` by default.
+60.     methods: t.ClassVar[t.Collection[str] | None] = None
+61. 
+62.     #: Control whether the ``OPTIONS`` method is handled automatically.
+63.     #: Uses the same default (``True``) as ``route`` and
+64.     #: ``add_url_rule`` by default.
+65.     provide_automatic_options: t.ClassVar[bool | None] = None
+66. 
+67.     #: A list of decorators to apply, in order, to the generated view
+68.     #: function. Remember that ``@decorator`` syntax is applied bottom
+69.     #: to top, so the first decorator in the list would be the bottom
+70.     #: decorator.
+71.     #:
+72.     #: .. versionadded:: 0.8
+73.     decorators: t.ClassVar[list[t.Callable[..., t.Any]]] = []
+74. 
+75.     #: Create a new instance of this view class for every request by
+76.     #: default. If a view subclass sets this to ``False``, the same
+77.     #: instance is used for every request.
+78.     #:
+79.     #: A single instance is more efficient, especially if complex setup
+80.     #: is done during init. However, storing data on ``self`` is no
+81.     #: longer safe across requests, and :data:`~flask.g` should be used
+82.     #: instead.
+83.     #:
+84.     #: .. versionadded:: 2.2
+85.     init_every_request: t.ClassVar[bool] = True
+86. 
+87.     def dispatch_request(self) -> ft.ResponseReturnValue:
+88.         """The actual view function behavior. Subclasses must override
+89.         this and return a valid response. Any variables from the URL
+90.         rule are passed as keyword arguments.
+91.         """
+92.         raise NotImplementedError()
+93. 
+94.     def before_request_dispatch(self, **kwargs: t.Any) -> None:
+95.         """Called before :meth:`dispatch_request`. Override this in a
+96.         subclass to perform request validation, authorization checks,
+97.         or other pre-processing. Raise an exception (such as
+98.         :func:`~werkzeug.exceptions.abort`) to prevent dispatch.
+99. 
+100.         The URL rule keyword arguments are passed through.
+101. 
+102.         .. versionadded:: 3.1
+103.         """
+104. 
+105.     def after_request_dispatch(
+106.         self, rv: ft.ResponseReturnValue
+107.     ) -> ft.ResponseReturnValue:
+108.         """Called after :meth:`dispatch_request` with the return value.
+109.         Override this in a subclass to modify or wrap the response.
+110.         Must return a valid response value.
+111. 
+112.         .. versionadded:: 3.1
+113.         """
+114.         return rv
+115. 
+116.     @classmethod
+117.     def as_view(
+118.         cls, name: str, *class_args: t.Any, **class_kwargs: t.Any
+119.     ) -> ft.RouteCallable:
+120.         """Convert the class into a view function that can be registered
+121.         for a route.
+122. 
+123.         By default, the generated view will create a new instance of the
+124.         view class for every request and call its
+125.         :meth:`dispatch_request` method. If the view class sets
+126.         :attr:`init_every_request` to ``False``, the same instance will
+127.         be used for every request.
+128. 
+129.         Except for ``name``, all other arguments passed to this method
+130.         are forwarded to the view class ``__init__`` method.
+131. 
+132.         .. versionchanged:: 3.1
+133.             Added lifecycle hook calls for :meth:`before_request_dispatch`
+134.             and :meth:`after_request_dispatch`.
+135. 
+136.         .. versionchanged:: 2.2
+137.             Added the ``init_every_request`` class attribute.
+138.         """
+139.         if cls.init_every_request:
+140. 
+141.             def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
+142.                 self = cls(  # type: ignore[attr-defined]
+143.                     *class_args, **class_kwargs
+144.                 )
+145.                 self.before_request_dispatch(**kwargs)
+146.                 rv = current_app.ensure_sync(self.dispatch_request)(**kwargs)
+147.                 return self.after_request_dispatch(rv)  # type: ignore[no-any-return]
+148. 
+149.         else:
+150.             self = cls(*class_args, **class_kwargs)  # pyright: ignore
+151. 
+152.             def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
+153.                 self.before_request_dispatch(**kwargs)
+154.                 rv = current_app.ensure_sync(self.dispatch_request)(**kwargs)
+155.                 return self.after_request_dispatch(rv)  # type: ignore[no-any-return]
+156. 
+157.         if cls.decorators:
+158.             view.__name__ = name
+159.             view.__module__ = cls.__module__
+160.             for decorator in cls.decorators:
+161.                 view = decorator(view)
+162. 
+163.         # We attach the view class to the view function for two reasons:
+164.         # first of all it allows us to easily figure out what class-based
+165.         # view this thing came from, secondly it's also used for instantiating
+166.         # the view class so you can actually replace it with something else
+167.         # for testing purposes and debugging.
+168.         view.view_class = cls  # type: ignore
+169.         view.__name__ = name
+170.         view.__doc__ = cls.__doc__
+171.         view.__module__ = cls.__module__
+172.         view.methods = cls.methods  # type: ignore
+173.         view.provide_automatic_options = cls.provide_automatic_options  # type: ignore
+174.         return view
+175. 
+176. 
+177. class MethodView(View):
+178.     """Dispatches request methods to the corresponding instance methods.
+179.     For example, if you implement a ``get`` method, it will be used to
+180.     handle ``GET`` requests.
+181. 
+182.     This can be useful for defining a REST API.
+183. 
+184.     :attr:`methods` is automatically set based on the methods defined on
+185.     the class.
+186. 
+187.     See :doc:`views` for a detailed guide.
+188. 
+189.     .. code-block:: python
+190. 
+191.         class CounterAPI(MethodView):
+192.             def get(self):
+193.                 return str(session.get("counter", 0))
+194. 
+195.             def post(self):
+196.                 session["counter"] = session.get("counter", 0) + 1
+197.                 return redirect(url_for("counter"))
+198. 
+199.         app.add_url_rule(
+200.             "/counter", view_func=CounterAPI.as_view("counter")
+201.         )
+202.     """
+203. 
+204.     def __init_subclass__(cls, **kwargs: t.Any) -> None:
+205.         super().__init_subclass__(**kwargs)
+206. 
+207.         if "methods" not in cls.__dict__:
+208.             methods = set()
+209. 
+210.             for base in cls.__bases__:
+211.                 if getattr(base, "methods", None):
+212.                     methods.update(base.methods)  # type: ignore[attr-defined]
+213. 
+214.             for key in http_method_funcs:
+215.                 if hasattr(cls, key):
+216.                     methods.add(key.upper())
+217. 
+218.             if methods:
+219.                 cls.methods = methods
+220. 
+221.     def dispatch_request(self, **kwargs: t.Any) -> ft.ResponseReturnValue:
+222.         meth = getattr(self, request.method.lower(), None)
+223. 
+224.         # If the request method is HEAD and we don't have a handler for it
+225.         # retry with GET.
+226.         if meth is None and request.method == "HEAD":
+227.             meth = getattr(self, "get", None)
+228. 
+229.         assert meth is not None, f"Unimplemented method {request.method!r}"
+230.         return current_app.ensure_sync(meth)(**kwargs)  # type: ignore[no-any-return]
+231.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### ✅ `bash`
+
+**Check existing tests**
+
+$ grep -n "view_patching\|view_class" /tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/tests/test_views.py | head -30
+
+```
+42:def test_view_patching(app):
+58:    view.view_class = Other
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/tests/test_views.py.**
+
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/tests/test_views.py (lines 42-80)
+
+<details>
+<summary>39 lines</summary>
+
+```
+42. def test_view_patching(app):
+43.     class Index(flask.views.MethodView):
+44.         def get(self):
+45.             raise ZeroDivisionError
+46. 
+47.         def post(self):
+48.             raise ZeroDivisionError
+49. 
+50.     class Other(Index):
+51.         def get(self):
+52.             return "GET"
+53. 
+54.         def post(self):
+55.             return "POST"
+56. 
+57.     view = Index.as_view("index")
+58.     view.view_class = Other
+59.     app.add_url_rule("/", view_func=view)
+60.     common_test(app)
+61. 
+62. 
+63. def test_view_inheritance(app, client):
+64.     class Index(flask.views.MethodView):
+65.         def get(self):
+66.             return "GET"
+67. 
+68.         def post(self):
+69.             return "POST"
+70. 
+71.     class BetterIndex(Index):
+72.         def delete(self):
+73.             return "DELETE"
+74. 
+75.     app.add_url_rule("/", view_func=BetterIndex.as_view("index"))
+76. 
+77.     meths = parse_set_header(client.open("/", method="OPTIONS").headers["Allow"])
+78.     assert sorted(meths) == ["DELETE", "GET", "HEAD", "OPTIONS", "POST"]
+79. 
+80.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `bash`
+
+**Run failing test**
+
+$ cd /tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo && docker exec bugbash-ac78e16d bash -c "cd /repo && python3 -m pytest tests/test_views.py::test_view_patching -xvs" 2>&1
+
+<details>
+<summary>67 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collecting ... collected 1 item
+
+tests/test_views.py::test_view_patching FAILED
+
+=================================== FAILURES ===================================
+______________________________ test_view_patching ______________________________
+
+app = <Flask 'flask_test'>
+
+    def test_view_patching(app):
+        class Index(flask.views.MethodView):
+            def get(self):
+                raise ZeroDivisionError
+    
+            def post(self):
+                raise ZeroDivisionError
+    
+        class Other(Index):
+            def get(self):
+                return "GET"
+    
+            def post(self):
+                return "POST"
+    
+        view = Index.as_view("index")
+        view.view_class = Other
+        app.add_url_rule("/", view_func=view)
+>       common_test(app)
+
+tests/test_views.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_views.py:11: in common_test
+    assert c.get("/").data == b"GET"
+/usr/local/lib/python3.10/site-packages/werkzeug/test.py:1162: in get
+    return self.open(*args, **kw)
+src/flask/testing.py:235: in open
+    response = super().open(
+/usr/local/lib/python3.10/site-packages/werkzeug/test.py:1116: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+/usr/local/lib/python3.10/site-packages/werkzeug/test.py:988: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+/usr/local/lib/python3.10/site-packages/werkzeug/test.py:1264: in run_wsgi_app
+    app_rv = app(environ, start_response)
+src/flask/app.py:1625: in __call__
+    return self.wsgi_app(environ, start_response)
+src/flask/app.py:1600: in wsgi_app
+    response = self.handle_exception(ctx, e)
+src/flask/app.py:1597: in wsgi_app
+    response = self.full_dispatch_request(ctx)
+src/flask/app.py:1018: in full_dispatch_request
+    rv = self.handle_user_exception(ctx, e)
+src/flask/app.py:1016: in full_dispatch_request
+    rv = self.dispatch_request(ctx)
+src/flask/app.py:990: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+src/flask/views.py:146: in view
+    rv = current_app.ensure_sync(self.dispatch_request)(**kwargs)
+src/flask/views.py:230: in dispatch_request
+    return current_app.ensure_sync(meth)(**kwargs)  # type: ignore[no-any-return]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_views.test_view_patching.<locals>.Index object at 0x7c9230cc81c0>
+
+    def get(self):
+>       raise ZeroDivisionError
+E       ZeroDivisionError
+
+tests/test_views.py:45: ZeroDivisionError
+=========================== short test summary info ============================
+FAILED tests/test_views.py::test_view_patching - ZeroDivisionError
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.20s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### 💬 Copilot
+
+The test confirms the bug. The closure in `as_view` captures `cls` by value, ignoring later changes to `view.view_class`. Fix: use `view.view_class` inside the closure.
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/views.py.**
+
+/tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/views.py
+
+```
+File /tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo/src/flask/views.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 55s</sub>
+
+### ✅ `bash`
+
+**Run all view tests**
+
+$ docker exec bugbash-ac78e16d bash -c "cd /repo && python3 -m pytest tests/test_views.py -xvs" 2>&1
+
+<details>
+<summary>24 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collecting ... collected 15 items
+
+tests/test_views.py::test_basic_view PASSED
+tests/test_views.py::test_method_based_view PASSED
+tests/test_views.py::test_view_patching PASSED
+tests/test_views.py::test_view_inheritance PASSED
+tests/test_views.py::test_view_decorators PASSED
+tests/test_views.py::test_view_provide_automatic_options_attr_disable PASSED
+tests/test_views.py::test_view_provide_automatic_options_attr_enable PASSED
+tests/test_views.py::test_provide_automatic_options_method_disable PASSED
+tests/test_views.py::test_implicit_head PASSED
+tests/test_views.py::test_explicit_head PASSED
+tests/test_views.py::test_endpoint_override PASSED
+tests/test_views.py::test_methods_var_inheritance PASSED
+tests/test_views.py::test_multiple_inheritance PASSED
+tests/test_views.py::test_remove_method_from_parent PASSED
+tests/test_views.py::test_init_once PASSED
+
+============================== 15 passed in 0.08s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 59s</sub>
+
+### 💬 Copilot
+
+All 15 tests pass. The fix changes `cls(...)` to `view.view_class(...)` in the `init_every_request` branch, so the closure dynamically reads the current `view_class` attribute instead of the original `cls` captured at definition time.
+
+---
+
+<sub>⏱️ 59s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-add-83ef1fda_claude-sonnet-4.6_as2sb5oh/repo && git diff
+
+<details>
+<summary>13 lines</summary>
+
+```diff
+diff --git a/src/flask/views.py b/src/flask/views.py
+index f674373..d17b882 100644
+--- a/src/flask/views.py
++++ b/src/flask/views.py
+@@ -139,7 +139,7 @@ class View:
+         if cls.init_every_request:
+ 
+             def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
+-                self = cls(  # type: ignore[attr-defined]
++                self = view.view_class(  # type: ignore[attr-defined]
+                     *class_args, **class_kwargs
+                 )
+                 self.before_request_dispatch(**kwargs)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 3s</sub>
+
+### 💬 Copilot
+
+**Root cause**: In `as_view`, the closure captured `cls` at definition time. When `view.view_class` was later replaced, the closure ignored it and always used the original class.
+
+**Fix**: Changed `cls(...)` → `view.view_class(...)` so the closure dynamically reads the current `view_class` attribute at request time, respecting any post-`as_view` replacements.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
