@@ -139,7 +139,7 @@ class View:
         if cls.init_every_request:
 
             def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
-                self = cls(  # type: ignore[attr-defined]
+                self = view.view_class(  # type: ignore[attr-defined]
                     *class_args, **class_kwargs
                 )
                 self.before_request_dispatch(**kwargs)
