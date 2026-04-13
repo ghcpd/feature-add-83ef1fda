@@ -136,23 +136,21 @@ class View:
         .. versionchanged:: 2.2
             Added the ``init_every_request`` class attribute.
         """
-        if cls.init_every_request:
+        self: View | None = None
 
-            def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
-                self = cls(  # type: ignore[attr-defined]
-                    *class_args, **class_kwargs
-                )
-                self.before_request_dispatch(**kwargs)
-                rv = current_app.ensure_sync(self.dispatch_request)(**kwargs)
-                return self.after_request_dispatch(rv)  # type: ignore[no-any-return]
+        def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
+            nonlocal self
+            view_class = view.view_class  # type: ignore[attr-defined]
 
-        else:
-            self = cls(*class_args, **class_kwargs)  # pyright: ignore
+            if cls.init_every_request:
+                self = view_class(*class_args, **class_kwargs)
+            elif self is None or type(self) is not view_class:
+                self = view_class(*class_args, **class_kwargs)
 
-            def view(**kwargs: t.Any) -> ft.ResponseReturnValue:
-                self.before_request_dispatch(**kwargs)
-                rv = current_app.ensure_sync(self.dispatch_request)(**kwargs)
-                return self.after_request_dispatch(rv)  # type: ignore[no-any-return]
+            assert self is not None
+            self.before_request_dispatch(**kwargs)
+            rv = current_app.ensure_sync(self.dispatch_request)(**kwargs)
+            return self.after_request_dispatch(rv)  # type: ignore[no-any-return]
 
         if cls.decorators:
             view.__name__ = name
